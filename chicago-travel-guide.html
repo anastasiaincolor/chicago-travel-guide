@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicago Travel Guide — A First-Timer's Trip (Jul 23–27)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F5F6;
+    --paper-2:#E8ECEE;
+    --ink:#10202E;
+    --ink-soft:#3F5164;
+    --municipal:#2C93C4;
+    --municipal-deep:#1D6E97;
+    --municipal-pale:#DCEEF6;
+    --ember:#D6482F;
+    --ember-deep:#AD3A25;
+    --ember-pale:#FBE2DC;
+    --brass:#B98A46;
+    --brass-deep:#8F6A34;
+    --brass-pale:#F2E6D0;
+    --mist:#9AA7AF;
+    --line:rgba(16,32,46,0.13);
+    --line-soft:rgba(16,32,46,0.07);
+    --font-display:'Big Shoulders Display',sans-serif;
+    --font-body:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+    --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;margin:0;letter-spacing:0.01em;}
+  p{margin:0 0 1em;}
+  p:last-child{margin-bottom:0;}
+  :focus-visible{outline:3px solid var(--municipal);outline-offset:3px;}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--municipal-deep);
+    font-weight:600;
+    display:flex;align-items:center;gap:8px;
+  }
+  .eyebrow .star-icon{width:11px;height:11px;fill:var(--ember);}
+
+  .star-icon{width:14px;height:14px;fill:currentColor;flex-shrink:0;}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(44,147,196,0.35), transparent 55%),
+      linear-gradient(180deg,#0B1620 0%,#10202E 55%,#132A3B 100%);
+    color:#F3F5F6;
+    overflow:hidden;
+    padding:76px 0 64px;
+  }
+  .hero__watermark{
+    position:absolute;
+    top:-6%;right:-8%;
+    width:52vw;max-width:640px;min-width:320px;
+    opacity:0.07;
+    fill:none;
+    stroke:#F3F5F6;
+    stroke-width:0.6;
+  }
+  .hero__skyline{
+    position:absolute;
+    left:0;right:0;bottom:0;
+    height:110px;
+    display:flex;align-items:flex-end;
+    opacity:0.9;
+  }
+  .hero__skyline b{
+    display:block;
+    background:#0B1620;
+    border-top:1px solid rgba(44,147,196,0.4);
+    flex:0 0 auto;
+  }
+  .hero__river{
+    position:absolute;left:0;right:0;bottom:0;height:5px;
+    background:linear-gradient(90deg, transparent, var(--municipal), var(--ember), var(--municipal), transparent);
+    background-size:200% 100%;
+    animation:riverShimmer 14s linear infinite;
+  }
+  @keyframes riverShimmer{0%{background-position:0% 0;}100%{background-position:200% 0;}}
+  .hero__inner{position:relative;z-index:2;}
+  .hero .eyebrow{color:#8FCBE8;margin-bottom:18px;}
+  .hero .eyebrow .star-icon{fill:var(--ember);}
+  .hero h1{
+    font-size:clamp(46px,9vw,104px);
+    line-height:0.92;
+    text-transform:uppercase;
+    margin:0 0 22px;
+    animation:heroRise 0.9s cubic-bezier(.19,1,.22,1) both;
+  }
+  .hero h1 span{color:var(--municipal);display:block;}
+  .hero__sub{
+    max-width:560px;
+    font-size:18px;
+    color:#C7D3DA;
+    animation:heroRise 0.9s cubic-bezier(.19,1,.22,1) 0.1s both;
+  }
+  @keyframes heroRise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;animation:heroRise 0.9s cubic-bezier(.19,1,.22,1) 0.2s both;}
+  .chip{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.03em;
+    padding:8px 14px;
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:100px;
+    color:#E7EDF0;
+    background:rgba(255,255,255,0.04);
+  }
+
+  /* ============ SUBNAV ============ */
+  .subnav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,245,246,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .subnav__inner{
+    max-width:var(--maxw);margin:0 auto;padding:0 28px;
+    display:flex;align-items:center;gap:4px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .subnav__inner::-webkit-scrollbar{display:none;}
+  .subnav__brand{
+    font-family:var(--font-display);
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:0.04em;
+    padding:14px 16px 14px 0;
+    white-space:nowrap;
+    color:var(--ink);
+    border-right:1px solid var(--line);
+    margin-right:6px;
+  }
+  .subnav a{
+    white-space:nowrap;
+    text-decoration:none;
+    font-size:13.5px;
+    font-weight:500;
+    padding:10px 12px;
+    border-radius:8px;
+    color:var(--ink-soft);
+  }
+  .subnav a:hover{background:var(--paper-2);color:var(--ink);}
+
+  /* ============ SECTIONS/GENERIC ============ */
+  section{padding:64px 0;scroll-margin-top:60px;}
+  .section-head{margin-bottom:36px;max-width:640px;}
+  .section-head h2{font-size:clamp(32px,4.5vw,48px);text-transform:uppercase;line-height:1;margin-top:10px;}
+  .section-head p{color:var(--ink-soft);font-size:16px;margin-top:14px;}
+  .rule{height:1px;background:var(--line);border:0;margin:0;}
+
+  .map-embed{
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    margin:4px 0 40px;line-height:0;
+  }
+  .map-embed iframe{width:100%;height:320px;border:0;display:block;}
+
+  /* ============ AT A GLANCE ============ */
+  .glance{padding:40px 0;background:var(--paper-2);border-bottom:1px solid var(--line);}
+  .glance__grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;
+  }
+  .glance__item{border-left:2px solid var(--ember);padding-left:14px;}
+  .glance__item b{display:block;font-family:var(--font-display);font-size:22px;text-transform:uppercase;line-height:1.1;}
+  .glance__item span{font-size:13.5px;color:var(--ink-soft);}
+
+  /* ============ ITINERARY / DAY TABS ============ */
+  .daytabs{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;}
+  .daytab{
+    font-family:var(--font-mono);
+    font-size:13px;letter-spacing:0.04em;
+    background:none;border:1px solid var(--line);
+    padding:12px 18px;border-radius:10px;cursor:pointer;
+    color:var(--ink-soft);
+    display:flex;align-items:center;gap:8px;
+    transition:background 0.2s ease,color 0.2s ease,border-color 0.2s ease;
+  }
+  .daytab .star-icon{fill:var(--mist);transition:fill 0.2s ease;}
+  .daytab:hover{border-color:var(--municipal);}
+  .daytab.is-active{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .daytab.is-active .star-icon{fill:var(--ember);}
+
+  .daypanel{display:none;}
+  .daypanel.is-active{display:block;animation:fadeUp 0.45s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  .daypanel__head{
+    display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;
+    padding:28px 0 20px;border-bottom:1px solid var(--line);margin-bottom:28px;
+  }
+  .daypanel__head h3{font-size:clamp(26px,4vw,36px);text-transform:uppercase;}
+  .daypanel__head p{color:var(--ink-soft);max-width:480px;font-size:15px;}
+
+  .timeline{position:relative;padding-left:28px;border-left:2px solid var(--line);}
+  .tblock{position:relative;padding-bottom:34px;}
+  .tblock:last-child{padding-bottom:0;}
+  .tblock::before{
+    content:'';position:absolute;left:-33.5px;top:4px;
+    width:9px;height:9px;border-radius:50%;
+    background:var(--municipal);border:2px solid var(--paper);
+    box-shadow:0 0 0 1px var(--municipal);
+  }
+  .tblock__time{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--municipal-deep);font-weight:600;margin-bottom:6px;
+  }
+  .tblock h4{font-size:19px;font-family:var(--font-body);font-weight:700;margin-bottom:8px;}
+  .tblock p{color:var(--ink-soft);font-size:15px;max-width:640px;}
+  .tblock p b{color:var(--ink);font-weight:600;}
+
+  .tip{
+    margin-top:14px;
+    background:var(--brass-pale);
+    border:1px solid var(--brass);
+    border-radius:10px;
+    padding:12px 16px;
+    display:flex;gap:10px;
+    font-size:14px;color:var(--brass-deep);
+    max-width:640px;
+  }
+  .tip .star-icon{fill:var(--brass-deep);margin-top:3px;}
+  .tip b{color:var(--brass-deep);}
+
+  /* ============ CARDS ============ */
+  .grid{display:grid;gap:22px;}
+  .grid--2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+  .grid--3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:24px;transition:transform 0.2s ease,border-color 0.2s ease,box-shadow 0.2s ease;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--municipal);box-shadow:0 12px 24px -14px rgba(16,32,46,0.25);}
+  .card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px;}
+  .card h4{font-size:20px;}
+  .card__meta{
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);
+    margin:10px 0 12px;padding-top:12px;border-top:1px solid var(--line-soft);
+  }
+  .card p{font-size:14.5px;color:var(--ink-soft);}
+  .card p:not(:last-of-type){margin-bottom:10px;}
+
+  .tag{
+    font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;
+    padding:4px 9px;border-radius:100px;font-weight:600;white-space:nowrap;
+  }
+  .tag--new{background:var(--municipal-pale);color:var(--municipal-deep);}
+  .tag--speak{background:var(--ink);color:#fff;}
+  .tag--roof{background:var(--ember-pale);color:var(--ember-deep);}
+  .tag--brass{background:var(--brass-pale);color:var(--brass-deep);}
+  .tag--iconic{background:var(--paper-2);color:var(--ink-soft);border:1px solid var(--line);}
+
+  .subhead{
+    font-family:var(--font-mono);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--ink);font-weight:600;margin:44px 0 18px;display:flex;align-items:center;gap:10px;
+  }
+  .subhead:first-child{margin-top:0;}
+  .subhead::after{content:'';flex:1;height:1px;background:var(--line);}
+
+  .lead-note{color:var(--ink-soft);font-size:15px;max-width:760px;margin:-8px 0 22px;}
+  .lead-note b{color:var(--ink);}
+
+  /* ============ DARK BAND (nightlife) ============ */
+  .band-dark{background:var(--ink);color:#F3F5F6;}
+  .band-dark .section-head p{color:#AEBBC5;}
+  .band-dark .eyebrow{color:var(--municipal);}
+  .band-dark .card{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.12);}
+  .band-dark .card:hover{border-color:var(--municipal);}
+  .band-dark .card h4{color:#fff;}
+  .band-dark .card p{color:#B7C3CB;}
+  .band-dark .card__meta{color:#8B98A2;border-top-color:rgba(255,255,255,0.1);}
+  .band-dark .subhead{color:#E7EDF0;}
+  .band-dark .subhead::after{background:rgba(255,255,255,0.14);}
+  .band-dark .tag--iconic{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.2);color:#C7D3DA;}
+
+  /* ============ LISTS (Eat & Drink) ============ */
+  .flist{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+  .flist li{
+    padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    font-size:14.5px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+  }
+  .flist li span{color:var(--ink-soft);font-size:13px;font-family:var(--font-mono);white-space:nowrap;}
+
+  .linkline{
+    display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;
+    color:var(--municipal-deep);text-decoration:none;border-bottom:1px solid var(--municipal-deep);
+    padding-bottom:1px;
+  }
+  .linkline:hover{color:var(--ember);border-color:var(--ember);}
+  .band-dark .linkline{color:#8FCBE8;border-color:#8FCBE8;}
+  .band-dark .linkline:hover{color:#fff;border-color:#fff;}
+
+  .callout{
+    background:var(--municipal-pale);border:1px solid var(--municipal);border-radius:12px;
+    padding:18px 22px;font-size:14.5px;color:var(--municipal-deep);margin-top:22px;
+  }
+  .callout b{color:var(--ink);}
+
+  /* ============ FOOTER ============ */
+  .site-footer{padding:50px 0 70px;border-top:1px solid var(--line);}
+  .site-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .site-footer p{font-size:13px;color:var(--ink-soft);}
+  .site-footer .star-icon{fill:var(--ember);}
+
+  .to-top{
+    position:fixed;bottom:22px;right:22px;z-index:60;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--ink);color:#fff;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+    box-shadow:0 8px 20px -6px rgba(16,32,46,0.4);
+    opacity:0;pointer-events:none;transform:translateY(8px);
+    transition:opacity 0.25s ease,transform 0.25s ease;
+  }
+  .to-top.is-visible{opacity:1;pointer-events:auto;transform:translateY(0);}
+
+  @media (max-width:640px){
+    section{padding:48px 0;}
+    .hero{padding:56px 0 48px;}
+    .glance__grid{grid-template-columns:1fr 1fr;}
+    .timeline{padding-left:22px;}
+    .tblock::before{left:-27.5px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="icon-star" viewBox="0 0 20 20">
+      <polygon points="10,0 12.15,6.28 18.66,5 14.3,10 18.66,15 12.15,13.72 10,20 7.85,13.72 1.34,15 5.7,10 1.34,5 7.85,6.28"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <svg class="hero__watermark" viewBox="0 0 20 20"><use href="#icon-star"/></svg>
+  <div class="wrap hero__inner">
+    <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> A FIRST-TIMER'S TRIP · BUILT FOR A GROUP</div>
+    <h1>Chicago<span>Travel Guide</span></h1>
+    <p class="hero__sub">Five days based in Wicker Park (Days 1 and 5 are travel) — timed, it turns out, right alongside the neighborhood's biggest weekend of the year. Plus the skyline, the lake, deep dish, and a proper detour into Chicago's Prohibition-era history.</p>
+    <div class="chips">
+      <span class="chip">5 DAYS</span>
+      <span class="chip">HOME BASE: WICKER PARK</span>
+      <span class="chip">ON FOOT + DIVVY + THE L</span>
+      <span class="chip">JULY 23–27, 2026</span>
+    </div>
+  </div>
+  <div class="hero__skyline" aria-hidden="true"></div>
+  <div class="hero__river" aria-hidden="true"></div>
+</header>
+
+<!-- ============ SUBNAV ============ -->
+<nav class="subnav">
+  <div class="subnav__inner">
+    <span class="subnav__brand">CHI</span>
+    <a href="#itinerary">Itinerary</a>
+    <a href="#wicker-park">Wicker Park</a>
+    <a href="#downtown">Downtown</a>
+    <a href="#museums">Museums</a>
+    <a href="#capone">History</a>
+    <a href="#eat-drink">Eat &amp; Drink</a>
+    <a href="#nightlife">Nightlife</a>
+    <a href="#fireworks">Fireworks</a>
+    <a href="#info">Info</a>
+  </div>
+</nav>
+
+<!-- ============ AT A GLANCE ============ -->
+<section class="glance" style="scroll-margin-top:0;">
+  <div class="wrap glance__grid">
+    <div class="glance__item"><b>Wicker Park</b><span>Division / Damen / Milwaukee — home base, and the site of Wicker Park Fest during your stay (Jul 24–26)</span></div>
+    <div class="glance__item"><b>Blue Line</b><span>One-seat ride from O'Hare — get off at Damen, right in the neighborhood</span></div>
+    <div class="glance__item"><b>Book ahead</b><span>Mama Delia, Port Union, Bordel, Au Cheval, and Untouchable Tours all fill up fast</span></div>
+    <div class="glance__item"><b>CityPASS / C3</b><span>Worth it if you're hitting more than two of the big museums</span></div>
+  </div>
+</section>
+
+<main>
+
+  <!-- ============ ITINERARY ============ -->
+  <section id="itinerary">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> THE PLAN</div>
+        <h2>Your Five Days</h2>
+        <p>Mapped to the actual dates — Day 1 and Day 5 are travel, with the neighborhood's own street festival filling the three full days in between. Flip between days below.</p>
+      </div>
+
+      <div class="daytabs" role="tablist">
+        <button class="daytab is-active" data-day="1" role="tab" aria-selected="true"><svg class="star-icon"><use href="#icon-star"/></svg> DAY 1 — JUL 23</button>
+        <button class="daytab" data-day="2" role="tab" aria-selected="false"><svg class="star-icon"><use href="#icon-star"/></svg> DAY 2 — JUL 24</button>
+        <button class="daytab" data-day="3" role="tab" aria-selected="false"><svg class="star-icon"><use href="#icon-star"/></svg> DAY 3 — JUL 25</button>
+        <button class="daytab" data-day="4" role="tab" aria-selected="false"><svg class="star-icon"><use href="#icon-star"/></svg> DAY 4 — JUL 26</button>
+        <button class="daytab" data-day="5" role="tab" aria-selected="false"><svg class="star-icon"><use href="#icon-star"/></svg> DAY 5 — JUL 27</button>
+      </div>
+
+      <!-- DAY 1 -->
+      <div class="daypanel is-active" data-day="1">
+        <div class="daypanel__head">
+          <div>
+            <h3>Touch Down</h3>
+            <p>Thursday, July 23 — your travel day. Once you land and check in, ease into the neighborhood before the weekend gets loud.</p>
+          </div>
+          <span class="tag tag--iconic">Travel Day</span>
+        </div>
+        <div class="timeline">
+          <div class="tblock">
+            <div class="tblock__time">On Arrival</div>
+            <h4>Land, drop bags, walk it off</h4>
+            <p>Check in, then walk the six-corners of Division, Damen, and Milwaukee. Browse <b>Myopic Books</b> and <b>Reckless Records</b>, spot the murals, and get coffee at <b>Café Robey</b> on the ground floor of the hotel.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Afternoon</div>
+            <h4>Lunch, then a quiet rooftop</h4>
+            <p>Two very different moods: <b>Port Union</b> for a relaxed sit-down lunch and a great cocktail list, or <b>Paradise Park</b> if the group wants pizza, patio, and a round of putt-putt to kick things off loud. After, duck into the <b>Flat Iron Arts Building</b> at Milwaukee/North/Damen — its rooftop deck is a quieter, lesser-known first look at the skyline before the neighborhood fills up for the weekend.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Evening</div>
+            <h4>Dinner at Mama Delia</h4>
+            <p>Michelin Bib Gourmand Spanish food and one of the city's best sherry lists. Reserve ahead — group tables up to 16 via Resy.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span><b>Handy trick:</b> Bordel, the cabaret speakeasy, sits directly upstairs from Mama Delia through a hidden, leopard-print staircase. Dinner and your first show are basically the same address.</span></div>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Late</div>
+            <h4>Pick your speakeasy</h4>
+            <p><b>Bordel</b> (burlesque + live jazz, Thu–Sat), <b>Dorian's</b> (walk through a working record shop to a live-jazz lounge), <b>The Cauldron</b> (a wizard-themed bar with a speakeasy hidden inside an actual bank vault), or the original, <b>The Violet Hour</b>, behind its unmarked black door.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span>Tonight's still calm on Milwaukee Avenue — <b>Wicker Park Fest</b> doesn't open its gates until tomorrow evening.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="daypanel" data-day="2">
+        <div class="daypanel__head">
+          <div>
+            <h3>Downtown, Then the Fest Lights Up</h3>
+            <p>Friday, July 24 — Millennium Park and the Loop by day, Wicker Park Fest's opening night by evening.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tblock">
+            <div class="tblock__time">Morning</div>
+            <h4>Millennium Park</h4>
+            <p>Cloud Gate (the Bean), Crown Fountain, and a walk through Lurie Garden. Easy, flat paths, plenty of benches.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Midday</div>
+            <h4>Art Institute of Chicago</h4>
+            <p>Budget two to three hours. Don't rush past the Monets and O'Keeffes. Lunch after, around State &amp; Lake or Block 37 — or save room, because there's a legendary burger waiting in Fulton Market tonight (see the Info section).</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Afternoon</div>
+            <h4>Architecture boat tour + Riverwalk</h4>
+            <p>The Architecture Boat Tour is the single most-recommended Chicago activity for first-timers — book ahead. Follow it with a stroll down the <b>Riverwalk</b>, then the <b>Magnificent Mile</b> and a photo at the <b>Chicago Water Tower</b>, one of the few structures left standing after the 1871 fire. If anyone wants a coffee break, the <b>Starbucks Reserve Roastery</b> — the largest Starbucks in the world — is right on Michigan Avenue too.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span><b>Book it:</b> <a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-river-75-minute-guided-architecture-cruise-t290485/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Architecture River Cruise, via GetYourGuide</a></span></div>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Evening</div>
+            <h4>Wicker Park Fest opens</h4>
+            <p>Head back to the neighborhood: <b>Wicker Park Fest</b> opens its gates at 5pm right on Milwaukee Avenue, two stages of live music running through 10pm. This year's headliners include Ryan Davis &amp; The Roadhouse Band, Ovlov, and Devon Gilfillian. $10 suggested donation at the gate. Grab dinner from a festival vendor, or slip into Mama Delia or Port Union before the crowds peak.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span><b>Prefer something quieter?</b> The free Chicago Gospel Music Festival is on at Millennium Park's Pritzker Pavilion tonight and tomorrow, and an outdoor screening of <i>Mr. Blake at Your Service!</i> — a comedy-drama with John Malkovich — plays at Ward Park, a short ride away, starting at sundown as part of the city's free Films on the Green series.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="daypanel" data-day="3">
+        <div class="daypanel__head">
+          <div>
+            <h3>Lake Day, Fireworks Night</h3>
+            <p>Saturday, July 25 — out on the water by day, fireworks over the skyline by night.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tblock">
+            <div class="tblock__time">Morning</div>
+            <h4>Rent a private boat</h4>
+            <p>The fullest way to spend a day on Lake Michigan — bring your own food and drinks, swim, sunbathe, and take in the skyline at your own pace. Boats rent by the hour; prices vary by size and group.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span><b>Book it:</b> <a class="linkline" href="https://www.getmyboat.com/boat-rental/Chicago--IL--United-States/" target="_blank" rel="noopener">Browse boat rentals via GetMyBoat</a> — worth reserving a few days ahead for a summer Saturday.</span></div>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Midday</div>
+            <h4>Or skip the rental: the water taxi hack</h4>
+            <p>Shoreline Sightseeing's water taxi connects <b>Museum Campus</b>, <b>Navy Pier</b>, and <b>Michigan Avenue</b>, running roughly every 20–30 minutes all season (May through September, so it's running for your visit). An all-day pass is about $36 (kids $18), or buy single-route tickets at the dock. It's the easiest way to string together the lakefront museums and Navy Pier with a proper skyline view, without paying for a full rental. Pair it with the Field Museum, Shedd Aquarium, or Adler Planetarium — all three sit together right by the dock.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Afternoon</div>
+            <h4>Fest resumes, if you want it</h4>
+            <p>Wicker Park Fest starts back up at noon if anyone wants to swing back for daytime sets and the vendor stalls.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Evening</div>
+            <h4>Fireworks — your one night for this</h4>
+            <p>Chicago's lakefront fireworks run every Wednesday at 9:00pm and every Saturday at 10:00pm, all summer — and Saturday, July 25 is the one date on that schedule that falls during your stay. Each show runs about 10 minutes, launched from Navy Pier's east end. My personal favorite viewing spot is a short walk from Jay Pritzker Pavilion — ideal right after a concert. Navy Pier itself and Shedd Aquarium both also deliver a great show over the water if that's closer to wherever you end up.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span><a class="linkline" href="https://maps.app.goo.gl/MvGm9qSDgX8bKZk99?g_st=ipc" target="_blank" rel="noopener">Open the secret spot in Google Maps →</a></span></div>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Late</div>
+            <h4>Back to the Fest</h4>
+            <p>Music runs till 10pm back in the neighborhood if there's energy for one more night of it.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="daypanel" data-day="4">
+        <div class="daypanel__head">
+          <div>
+            <h3>Gangsters &amp; the Fest Finale</h3>
+            <p>Sunday, July 26 — a detour into Prohibition-era Chicago, then Wicker Park Fest's last day.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tblock">
+            <div class="tblock__time">Morning</div>
+            <h4>Gangsters and Ghosts walking tour</h4>
+            <p>A 2-hour guided walk through the Loop and South Loop covering Al Capone's Chicago alongside a few ghost stories — the Riverwalk, the Chicago Theatre, Palmer House, and a stop inside the Congress Plaza Hotel, with a 20-minute break at a former gangster hangout along the way. Run by Empire Tours &amp; Productions, about $38/person.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span><b>Book it:</b> <a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-gangsters-and-ghosts-2-hour-walking-tour-t234682/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Gangsters and Ghosts Tour, via GetYourGuide</a></span></div>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Alternative</div>
+            <h4>Or the classic bus tour</h4>
+            <p><b>Untouchable Tours'</b> Gangster Bus is Chicago's original — a costumed, actor-guided bus tour past the Biograph Theatre, Holy Name Cathedral, and the St. Valentine's Day Massacre site. About 1 hour 45 minutes to 2 hours, $35 per person, climate-controlled bus, booked by phone rather than online.</p>
+            <div class="tip"><svg class="star-icon"><use href="#icon-star"/></svg><span>Pickup at 600 N Clark St (at Ohio St) · (773) 881-1195</span></div>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Midday</div>
+            <h4>Or go self-guided</h4>
+            <p><b>Holy Name Cathedral</b> (735 N State St) still shows the bullet-marked cornerstone from a 1926 shooting tied to the era's gang wars. The <b>St. Valentine's Day Massacre site</b> (2122 N Clark St) is worth a quiet pause, even though the garage itself is long gone. For a sit-down stop, the <b>Exchequer Restaurant &amp; Pub</b> (226 S Wabash Ave) was a documented Capone hangout in its 226 Club days — deep dish and Capone-themed dishes still on the menu. If anyone wants to go the extra distance, the <b>Green Mill Cocktail Lounge</b> (4802 N Broadway, Uptown) still has Capone's old booth — and live jazz nightly.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Afternoon</div>
+            <h4>Back to Wicker Park Fest — last day</h4>
+            <p>Noon to 10pm: final sets, last chance at the vendor stalls and festival food.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Evening</div>
+            <h4>Farewell dinner</h4>
+            <p>Bavette's or Gibsons downtown for something polished, or stay local and close out the Fest with everyone else.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="daypanel" data-day="5">
+        <div class="daypanel__head">
+          <div>
+            <h3>Last Looks</h3>
+            <p>Monday, July 27 — your travel day home. A light morning before heading to the airport.</p>
+          </div>
+          <span class="tag tag--iconic">Travel Day</span>
+        </div>
+        <div class="timeline">
+          <div class="tblock">
+            <div class="tblock__time">Morning</div>
+            <h4>One more rooftop</h4>
+            <p>Coffee and a slow pack-up. Take one more pass through the <b>Flat Iron Arts Building</b> — its rooftop deck is a quiet, little-known spot for a final look at the skyline before heading to the airport.</p>
+          </div>
+          <div class="tblock">
+            <div class="tblock__time">Depart</div>
+            <h4>Safe travels</h4>
+            <p>See the Info section below for the easiest way back to O'Hare.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- ============ WICKER PARK DEEP DIVE ============ -->
+  <section id="wicker-park">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> HOME BASE</div>
+        <h2>Wicker Park, In Depth</h2>
+        <p>Everything within about a ten-minute walk of the Robey. This is the neighborhood the whole trip is quietly designed around.</p>
+      </div>
+
+      <div class="tip" style="max-width:none;">
+        <svg class="star-icon"><use href="#icon-star"/></svg>
+        <span><b>Good to know:</b> your dates line up with <b>Wicker Park Fest</b> (Fri Jul 24 – Sun Jul 26) — the neighborhood's own street festival takes over Milwaukee Avenue right outside these doors, with two stages of live music, food and drink vendors, and 200+ local businesses out in force. Free entry, $10 suggested donation. Expect Milwaukee Ave to be closed to traffic and busy — worth calling ahead for weekend restaurant reservations.</span>
+      </div>
+
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps?q=Wicker+Park,+Chicago,+IL&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map of Wicker Park, Chicago"></iframe>
+      </div>
+
+      <div class="subhead">New Hotspots</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__top"><h4>Port Union</h4><span class="tag tag--new">New 2026</span></div>
+          <p>Modern American "immigrant cooking" from James Beard–nominated chef Rodolfo Cuadros (also behind Amaru), in the old Bloom space. Warm woods, brass accents, a proper classic cocktail list — martinis, Manhattans, Sazeracs.</p>
+          <div class="card__meta">1559 N Milwaukee Ave · Mon–Thu 5–9pm, Fri–Sat 5–10pm, Sun 5–7:45pm · weekend brunch</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Mama Delia</h4><span class="tag tag--iconic">Michelin Bib Gourmand</span></div>
+          <p>Spanish restaurant and sherry bar from Bonhomme Hospitality — paella, an 8-year aged Vaca Vieja ribeye, and one of the city's best sherry lists. Gets loud and lively later in the night, on purpose.</p>
+          <div class="card__meta">1721 W Division St · Tue/Wed/Sun 4–10pm, Thu–Sat 4pm–2am · groups up to 16 via Resy</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Clara</h4><span class="tag tag--new">Live Music</span></div>
+          <p>Artist-owned cocktail bar named for pianist Clara Schumann — jazz combos, chamber ensembles, and the occasional funk band. Try the E Major, a pistachio-garnished espresso martini. Bring your own food (a Piece pizza works).</p>
+          <div class="card__meta">2027 W North Ave · Tue–Wed 4pm–12am, Thu–Sat 4pm–1am, Sun 2–8pm</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Paradise Park</h4><span class="tag tag--new">Groups</span></div>
+          <p>Trailer-park-themed pizza and cocktail patio — disco balls, an Airstream, a putt-putt course. Built for a big, loud group. Bottomless mimosas Friday–Sunday.</p>
+          <div class="card__meta">1913 W North Ave · Mon–Thu 11am–12am, Fri 11am–1am, Sat 10am–1am, Sun 10am–12am · 21+</div>
+        </div>
+      </div>
+
+      <div class="subhead">Speakeasies</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__top"><h4>The Violet Hour</h4><span class="tag tag--speak">The Original</span></div>
+          <p>The bar that helped kick off the modern American speakeasy revival back in 2007 — an unmarked black door and old-world house rules (no waving down the bartender). Reserve a table if you want to sit as a group.</p>
+          <div class="card__meta">1520 N Damen Ave · walking distance from Bucktown</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Dorian's</h4><span class="tag tag--speak">Live Jazz</span></div>
+          <p>Walk into The Record Shop, a genuinely functioning record store, and ask for Dorian's — you'll get waved through to a live-jazz lounge with a Michelin-starred kitchen behind the small plates.</p>
+          <div class="card__meta">1939 W North Ave · Tue–Thu/Sun 6pm–1am, Fri–Sat 6pm–2am · ~$10 weekend cover</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Bordel</h4><span class="tag tag--speak">Cabaret</span></div>
+          <p>A Parisian-cabaret cocktail bar upstairs from Mama Delia via a hidden, leopard-print staircase — burlesque and live jazz, two shows a night. Celebrating its 10th anniversary in 2026.</p>
+          <div class="card__meta">1721 W Division St (upstairs) · Thu–Sat 6pm–late · 21+, book ahead</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>The Cauldron</h4><span class="tag tag--speak">Novelty</span></div>
+          <p>A wizard-themed cocktail bar with "The Vault" — a speakeasy built inside a literal former bank vault, where the resident "Magicineers" make cocktails that change color and smoke.</p>
+          <div class="card__meta">Wicker Park · full restaurant + hidden vault bar</div>
+        </div>
+      </div>
+
+      <div class="subhead">Rooftops</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__top"><h4>Solana (The Robey)</h4><span class="tag tag--roof">Seasonal Pool Bar</span></div>
+          <p>Sixth-floor rooftop pool and cocktail lounge on the neighboring Hollander Building — tacos, frozen cocktails, and a dipping pool (swimming reserved for hotel guests, but anyone can lounge poolside with a drink).</p>
+          <div class="card__meta">11am–11pm (Fri–Sat to 12am) · $20/person for non-hotel guests</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>The Up Room (The Robey)</h4><span class="tag tag--roof">Year-Round</span></div>
+          <p>Thirteenth floor, about 40 seats, the more polished and sleek of the Robey's two rooftops — the best skyline view in the neighborhood, indoors or out.</p>
+          <div class="card__meta">5pm–late · hotel guests get priority access at 4:30pm</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Flat Iron Arts Building</h4><span class="tag tag--iconic">Hidden Deck</span></div>
+          <p>The neighborhood's own artists-colony building (built 1918, converted to studios in the late 1960s) has its own rooftop deck with a quieter, lesser-known skyline view — a nice counterpoint to the polished bar scene nearby. Best found by asking at the building.</p>
+          <div class="card__meta">1579 N Milwaukee Ave · building open daily 7am–10pm</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- ============ DOWNTOWN ============ -->
+  <section id="downtown">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> THE LOOP &amp; THE LAKEFRONT PARKS</div>
+        <h2>Downtown Highlights</h2>
+        <p>Everything within a comfortable walk of Millennium Park, in the order you'll naturally hit it.</p>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card">
+          <h4>Millennium Park</h4>
+          <p>Cloud Gate (the Bean) and Crown Fountain are the two classic photo stops; Lurie Garden is the quiet one. Flat, easy paths with places to rest throughout.</p>
+        </div>
+        <div class="card">
+          <h4>Art Institute of Chicago</h4>
+          <p>Monet, Van Gogh, Hopper, O'Keeffe, ancient art, and rotating special exhibits — centrally located and an easy pair with Millennium Park.</p>
+        </div>
+        <div class="card">
+          <h4>Architecture Boat Tour</h4>
+          <p>The single most-recommended first-timer activity in the city — Art Deco and modern skyscrapers from the water. Book ahead; it sells out.</p>
+          <div class="card__meta"><a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-river-75-minute-guided-architecture-cruise-t290485/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Book via GetYourGuide →</a></div>
+        </div>
+        <div class="card">
+          <h4>Chicago Riverwalk</h4>
+          <p>Public art, city views, and a drink stop at City Winery — a nice unwind after the boat tour.</p>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Starbucks Reserve Roastery</h4><span class="tag tag--iconic">Largest in the World</span></div>
+          <p>Five floors, 35,000 square feet, opened in 2019 on the Magnificent Mile — the largest Starbucks anywhere. Floor 1 has a working roaster and a 56-foot copper cask; floor 2 is an Italian bakery (Princi) with pizza and pastries; floor 3 is an experiential coffee bar with siphon and cold-brew flights; floor 4 is a coffee-and-cocktail bar; floor 5 is a rooftop deck over Michigan Avenue. Worth a stop even for people who don't think of themselves as coffee people.</p>
+          <div class="card__meta">646 N Michigan Ave</div>
+        </div>
+        <div class="card">
+          <h4>Magnificent Mile &amp; Water Tower</h4>
+          <p>Luxury shopping along Michigan Avenue, plus the Chicago Water Tower — Gothic Revival, built 1869, one of the few structures to survive the Great Chicago Fire of 1871.</p>
+        </div>
+        <div class="card">
+          <h4>State &amp; Lake / Block 37</h4>
+          <p>The iconic Chicago theater and the vertical "Chicago" sign are both right here — worth the detour just for the photo, with shopping and food at Block 37 alongside.</p>
+        </div>
+      </div>
+
+      <div class="subhead">Free &amp; Outdoors, Your Dates</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__top"><h4>Chicago Gospel Music Festival</h4><span class="tag tag--iconic">Free · Fri–Sat</span></div>
+          <p>Two days of choirs and contemporary gospel artists at Jay Pritzker Pavilion, right alongside the park's regular summer programming. Runs Friday and Saturday of your stay — a good downtown counter-program if anyone wants a break from Milwaukee Avenue.</p>
+          <div class="card__meta"><a class="linkline" href="https://www.chicago.gov/city/en/depts/dca/provdrs/attractions_eventsandexhibitions/news/2026/may/mp.html" target="_blank" rel="noopener">Details via DCASE →</a></div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Grant Park Music Festival</h4><span class="tag tag--iconic">Free · Fri–Sat</span></div>
+          <p>The nation's only free, summer-long outdoor classical series — the Grant Park Orchestra and Chorus at Pritzker Pavilion, performing Friday and Saturday nights during your stay. Check the current program closer to your dates.</p>
+          <div class="card__meta"><a class="linkline" href="https://www.choosechicago.com/articles/chicago-music/grant-park-music-festival/" target="_blank" rel="noopener">Full schedule →</a></div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Art on theMART</h4><span class="tag tag--iconic">Free · Nightly</span></div>
+          <p>Digital art projections across the 2.5-acre riverfront façade of the Merchandise Mart — one of the largest digital art platforms in the world. Runs after dark (around 9–9:30pm in peak summer). Best viewed from the Riverwalk between Wells and Franklin Streets.</p>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Movie in the Park: Films on the Green</h4><span class="tag tag--new">Free · Fri Jul 24</span></div>
+          <p>A one-off outdoor screening as part of the city's free French-American film series — John Malkovich and Fanny Ardant star in <i>Mr. Blake at Your Service!</i>, a comedy-drama about an English butler in France. Films start at sundown, no ticket needed.</p>
+          <div class="card__meta">Ward (A. Montgomery) Park, 630 N Kingsbury St · a short ride from Wicker Park</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- ============ MUSEUMS & VIEWS ============ -->
+  <section id="museums">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> LAKEFRONT</div>
+        <h2>Museum Campus &amp; Views</h2>
+        <p>The lakefront cluster, plus how to see the skyline from every angle Chicago offers.</p>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <h4>Field Museum</h4>
+          <p>Dinosaurs, ancient cultures, gems — world-class natural history, right next to Shedd and Adler with a grassy slope for skyline views in between.</p>
+        </div>
+        <div class="card">
+          <h4>Shedd Aquarium</h4>
+          <p>Next door to the Field Museum — and right by the water taxi dock that gets you to Navy Pier without the traffic.</p>
+        </div>
+        <div class="card">
+          <h4>Adler Planetarium</h4>
+          <p>Rounds out the Museum Campus cluster. Consider CityPASS/C3 if you're combining two or more of these.</p>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>360 Chicago</h4><span class="tag tag--iconic">Go Before Sunset</span></div>
+          <p>The 94th-floor observatory at the former John Hancock Center — 360-degree views of the city and Lake Michigan. Worth choosing over Willis Tower unless the glass balconies are a must. Head up about an hour before sunset to watch the whole city turn golden, then stay long enough to see it lit up at night.</p>
+          <div class="card__meta"><a class="linkline" href="https://maps.app.goo.gl/pfVp37H9zC6MonY29" target="_blank" rel="noopener">875 N Michigan Ave, 94th floor</a> · Daily 9am–11pm · <a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-360-chicago-observation-deck-ticket-t31619/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Tickets →</a></div>
+        </div>
+        <div class="card">
+          <h4>Divvy + Lakefront Trail</h4>
+          <p>Citywide bike rentals are the easiest way to cover the Lakefront Trail — the best skyline views are from Oak Street Beach and North Avenue Beach.</p>
+        </div>
+      </div>
+
+      <div class="subhead">Best Views &amp; Skyline Spots</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__top"><h4>Best Free Views</h4><span class="tag tag--iconic">Free</span></div>
+          <p>Bridge Over South Pond in Lincoln Park (the arched footbridge near the zoo, framed perfectly against downtown), the Adler Planetarium's lakefront Skyline Walk, and Lurie Garden — the quiet corner of Millennium Park already on your Day 2 route.</p>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Best Unexpected Spots</h4><span class="tag tag--iconic">Off the Beaten Path</span></div>
+          <p>The Chicago Riverwalk (already on your Day 2 route) and Ping Tom Memorial Park in Chinatown — a quieter riverside spot with its own pagoda-style pavilion and a clean, low-key skyline view north.</p>
+        </div>
+      </div>
+
+      <div class="subhead">Best Observation Decks</div>
+      <div class="grid grid--3">
+        <div class="card">
+          <h4>360 Chicago</h4>
+          <p>See the full card above — the pick for sunset, on the 94th floor of the former John Hancock Center.</p>
+          <div class="card__meta"><a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-360-chicago-observation-deck-ticket-t31619/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Tickets →</a></div>
+        </div>
+        <div class="card">
+          <h4>Willis Tower Skydeck</h4>
+          <p>The one with the glass balconies — floor-to-ceiling views (and a glass floor to stand on) from one of the tallest buildings in the country.</p>
+          <div class="card__meta"><a class="linkline" href="https://maps.app.goo.gl/VW7o8BdwgggiNsWy8" target="_blank" rel="noopener">233 S Wacker Dr</a> · Daily 9am–8pm · <a class="linkline" href="https://www.getyourguide.com/chicago-l225/skydeck-chicago-willis-tower-t19830/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Tickets →</a></div>
+        </div>
+        <div class="card">
+          <h4>Navy Pier Centennial Wheel</h4>
+          <p>An enclosed, climate-controlled gondola ride on the Pier's landmark Ferris wheel — an easy add-on if you're already out there for Saturday's fireworks.</p>
+          <div class="card__meta"><a class="linkline" href="https://maps.app.goo.gl/ZQxTtHm95jsw3BMY9" target="_blank" rel="noopener">600 E Grand Ave</a> · Daily 11am–8pm</div>
+        </div>
+      </div>
+
+      <div class="subhead">Lake Day: Two Ways to Do It</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__top"><h4>Rent a Private Boat</h4><span class="tag tag--iconic">Full Day</span></div>
+          <p>The fullest way to spend a day on Lake Michigan — bring your own food and drinks, swim, sunbathe, and take in the skyline at your own pace. Boats rent by the hour; prices vary by size and group, so it's worth booking a few days ahead for a summer Saturday.</p>
+          <p>For a different angle on the same afternoon, kayaking or paddleboarding the Chicago River is a slower, closer look at the bridges and architecture instead — guided tours can be booked the same way as the architecture cruise.</p>
+          <div class="card__meta"><a class="linkline" href="https://www.getmyboat.com/boat-rental/Chicago--IL--United-States/" target="_blank" rel="noopener">Browse boat rentals →</a> · <a class="linkline" href="https://www.getyourguide.com?partner_id=RRQK84Q&amp;cmp=share_to_earn" target="_blank" rel="noopener">Kayak tours via GetYourGuide →</a></div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Water Taxi Hack</h4><span class="tag tag--iconic">No Rental Needed</span></div>
+          <p>Skip the boat rental altogether: Shoreline Sightseeing's water taxi connects Museum Campus/Buckingham Fountain, Navy Pier, and Michigan Avenue, running roughly every 20–30 minutes all season (May–September). An all-day pass runs about $36 for adults ($18 kids), or single-route tickets are available right at the dock.</p>
+          <p>It's the easiest way to string together the lakefront museums, Navy Pier, and a proper skyline view — without paying for a full rental. Locals use it as much as visitors do.</p>
+          <div class="card__meta"><a class="linkline" href="https://shorelinesightseeing.com/water-taxis/museum-campus-buckingham-fountain/" target="_blank" rel="noopener">Museum Campus route →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- ============ CAPONE'S CHICAGO ============ -->
+  <section id="capone">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> PROHIBITION-ERA CHICAGO</div>
+        <h2>Capone's Chicago</h2>
+        <p>The gangster history is still standing, if you know where to look — a guided option that packages it all together, plus a few real sites for anyone who wants to wander on their own.</p>
+      </div>
+
+      <div class="subhead">The Easy Way — Guided Tours</div>
+      <div class="grid grid--3">
+        <div class="card">
+          <div class="card__top"><h4>Untouchable Tours</h4><span class="tag tag--iconic">Chicago's Original</span></div>
+          <p>A costumed, actor-guide bus tour that's been running for over 35 years — the Biograph Theatre, Holy Name Cathedral, and the St. Valentine's Day Massacre site, told with equal parts history and theater. Climate-controlled bus, guests stay seated for the ride. Booked by phone, not online.</p>
+          <div class="card__meta">~1h45–2h · $35/person · pickup: 600 N Clark St (at Ohio St) · (773) 881-1195</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Gangsters and Ghosts Tour</h4><span class="tag tag--new">On Foot</span></div>
+          <p>A guided walking tour from Empire Tours &amp; Productions mixing real Capone history with local ghost stories — the Riverwalk, the Chicago Theatre, Palmer House, and a stop inside the Congress Plaza Hotel, with a 20-minute break at a former gangster hangout along the way. About 1.5 miles of walking.</p>
+          <div class="card__meta">2h · ~$38/person · meets outside Hoyt's Tavern (by the Royal Sonesta)</div>
+          <div class="card__meta"><a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-gangsters-and-ghosts-2-hour-walking-tour-t234682/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Book via GetYourGuide →</a></div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Architecture &amp; True Crime Tour</h4><span class="tag tag--iconic">Different Flavor</span></div>
+          <p>Worth knowing this one is serial killers, not gangsters — H.H. Holmes and John Wayne Gacy alongside Loop architecture like the Rookery, inspired by <i>Devil in the White City</i>. A good option if the group wants Chicago's darker history without it being Capone-specific.</p>
+          <div class="card__meta">2h · from $35/person · starts at Palmer House, ends at Chase Tower</div>
+          <div class="card__meta"><a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-architecture-and-true-crime-tour-halloween-edition-t1007724/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Book via GetYourGuide →</a></div>
+        </div>
+      </div>
+
+      <div class="subhead">Capone's Bars</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <h4>Green Mill Cocktail Lounge</h4>
+          <p>Capone's favorite booth is still there, along with the trapdoor once rumored to lead to escape tunnels. Still a working jazz club with live music nightly — worth the trip north even without the history.</p>
+          <div class="card__meta">4802 N Broadway, Uptown · Red Line to Lawrence</div>
+        </div>
+        <div class="card">
+          <h4>Exchequer Restaurant &amp; Pub</h4>
+          <p>A documented Capone hangout from its days as the 226 Club speakeasy — the art deco ceiling and an old escape door are still there. Now a deep-dish spot with the history baked into the menu (literally: try Capone's Rigatoni or Big Al's Burger).</p>
+          <div class="card__meta">226 S Wabash Ave · Mon–Wed 11am–10pm, Thu–Sat 11am–11pm, Sun 11am–9pm</div>
+        </div>
+      </div>
+
+      <div class="subhead">Historical Sites</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <h4>Holy Name Cathedral</h4>
+          <p>An active cathedral with a dark footnote: the cornerstone still carries bullet marks from a 1926 shooting tied to the era's gang wars.</p>
+          <div class="card__meta">735 N State St</div>
+        </div>
+        <div class="card">
+          <h4>St. Valentine's Day Massacre Site</h4>
+          <p>The garage where seven men were killed in 1929 is long gone, but standing on the spot is still a quiet, sobering moment.</p>
+          <div class="card__meta">2122 N Clark St</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- ============ EAT & DRINK ============ -->
+  <section id="eat-drink">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> ~10,000 RESTAURANTS TO CHOOSE FROM</div>
+        <h2>Eat &amp; Drink Guide</h2>
+        <p>The reference list — beyond Wicker Park's own spots, already covered above.</p>
+      </div>
+
+      <div class="subhead">The Deep Dish Debate</div>
+      <p class="lead-note">Deep dish is <b>the</b> Chicago thing to eat, so it's worth trying at least once even if you're skeptical going in. It's not really pizza in the New York sense — it's built in a deep, buttered steel pan, with cheese laid down first against the crust, then chunky toppings, then a chunky tomato sauce poured on top (the reverse of a normal pie). It bakes low and slow, 30–45 minutes, so plan for a wait — and go in hungry, since one slice eats like a full meal.</p>
+      <ul class="flist">
+        <li>Lou Malnati's vs. Giordano's <span>the classic rivalry, both touristy, both popular</span></li>
+        <li>Pizzeria Uno <span>the spot that invented the style back in 1943, River North</span></li>
+        <li>Pequod's Pizza <span>the longtime local favorite</span></li>
+      </ul>
+
+      <div class="subhead">More Must-Try Chicago Foods</div>
+      <p class="lead-note">A few more bites worth building a small stop around while you're here.</p>
+      <ul class="flist">
+        <li>Chicago-style hot dog <span>all-beef, "dragged through the garden" — and never, ever ketchup</span></li>
+        <li>Garrett Popcorn <span>get the Chicago Mix — cheese and caramel in the same bag</span></li>
+        <li>Corned beef Reuben <span>Eleven City Diner, South Loop, is the classic pick</span></li>
+        <li>Donuts <span>Do-Rite Donuts or Firecakes are the local favorites</span></li>
+        <li>The brownie <span>often credited to the Palmer House Hotel, invented here for the 1893 World's Fair</span></li>
+      </ul>
+
+      <div class="subhead">Views &amp; Relaxed</div>
+      <ul class="flist">
+        <li>River Roast <span>quiet, scenic riverside dining</span></li>
+        <li>Starbucks Reserve Roastery <span>see the Downtown section — worth the detour</span></li>
+        <li>Eataly <span>Italian marketplace and dining</span></li>
+      </ul>
+
+      <div class="subhead">Steakhouses</div>
+      <p class="lead-note">Chicago earned its steakhouse reputation honestly. The old Union Stock Yards made this the country's meatpacking capital for over a century — Carl Sandburg's line calling Chicago "Hog Butcher for the World" is about this same history — and that legacy is a big part of why the steakhouse scene here still holds its own against New York's. Reservations are strongly recommended everywhere on this list.</p>
+      <div class="subhead" style="margin-top:26px;">Top Choices</div>
+      <ul class="flist">
+        <li>Gibsons Italia <span>river views, excellent service</span></li>
+        <li>Gibsons Bar &amp; Steakhouse <span>the iconic prime-beef original</span></li>
+        <li>Adalina Prime <span>newer steakhouse concept</span></li>
+        <li>Chicago Cut Steakhouse <span>elegant, river views</span></li>
+        <li>RPM Steak <span>modern, polished service</span></li>
+      </ul>
+
+      <div class="subhead">World-Recognized &amp; More</div>
+      <ul class="flist">
+        <li>Bavette's Bar &amp; Boeuf <span>&nbsp;</span></li>
+        <li>Swift &amp; Sons <span>&nbsp;</span></li>
+        <li>Boeufhaus <span>premium dry-aged beef, off the main tourist path</span></li>
+        <li>STK Steakhouse <span>modern lounge feel</span></li>
+        <li>Steak 48 <span>steak and seafood</span></li>
+        <li>Smith &amp; Wollensky <span>waterfront patio</span></li>
+        <li>Kinzie Chophouse <span>traditional downtown</span></li>
+        <li>Hawksmoor Chicago <span>neighborhood feel, excellent quality</span></li>
+      </ul>
+
+      <div class="subhead">Crab, Seafood &amp; Brunch</div>
+      <ul class="flist">
+        <li>Shaw's Crab House <span>Chicago classic since 1984, Alaskan king crab</span></li>
+        <li>Joe's Seafood, Prime Steak &amp; Stone Crab <span>world-renowned stone crab</span></li>
+        <li>Beatrix <span>brunch by the river</span></li>
+        <li>3 Arts Club Cafe <span>reserve ahead — amazing burgers, long waits</span></li>
+        <li>Manny's Deli <span>old-school diner, famous corned beef sandwich</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ NIGHTLIFE ============ -->
+  <section id="nightlife" class="band-dark">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> BEYOND WICKER PARK</div>
+        <h2>Nightlife, Downtown Edition</h2>
+        <p>For the night you want a downtown view instead of a neighborhood crawl.</p>
+      </div>
+
+      <div class="subhead">Live Music</div>
+      <div class="grid grid--3">
+        <div class="card"><h4>Buddy Guy's Legends</h4><p>Classic Chicago blues, from a legend's own club.</p></div>
+        <div class="card"><h4>House of Blues Chicago</h4><p>Reliable, high-energy live music venue.</p></div>
+        <div class="card"><h4>Kingston Mines</h4><p>Legendary, still-going late-night blues.</p></div>
+      </div>
+
+      <div class="subhead">Rooftop Bars</div>
+      <div class="grid grid--3">
+        <div class="card"><h4>Cindy's</h4><p>Atop the Chicago Athletic Association — skyline, Millennium Park, and lake views. Good for drinks or brunch.</p></div>
+        <div class="card"><h4>LondonHouse Rooftop</h4><p>Cocktails and light bites with river and bridge views.</p></div>
+        <div class="card"><h4>Terrace 16</h4><p>Trump Tower's 16th-floor rooftop — a prime Wednesday/Saturday fireworks vantage. Reserve a patio table.</p></div>
+      </div>
+
+      <div class="callout">Looking for more hidden bars? <a class="linkline" href="https://secretchicago.com/best-bars-in-chicago/" target="_blank" rel="noopener">Secret Chicago's full speakeasy roundup →</a></div>
+    </div>
+  </section>
+
+  <!-- ============ FIREWORKS ============ -->
+  <section id="fireworks">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> WEDNESDAYS AT 9PM, SATURDAYS AT 10PM</div>
+        <h2>Fireworks &amp; Summer Evenings</h2>
+        <p>Chicago's free lakefront fireworks run all summer (through Sept 5), launched from Navy Pier's east end: <b>Wednesdays at 9:00–9:10pm</b> and <b>Saturdays at 10:00–10:10pm</b>, about 10 minutes each, no tickets needed. <b>Saturday, July 25</b> is the one date on that schedule that lands during your stay.</p>
+      </div>
+
+      <div class="grid grid--3">
+        <div class="card">
+          <div class="card__top"><h4>The Secret Spot</h4><span class="tag tag--new">My Favorite</span></div>
+          <p>Walking distance from Jay Pritzker Pavilion — ideal right after a concert or dinner in the park. This one's a genuine personal favorite, not a guidebook pick.</p>
+          <div class="card__meta"><a class="linkline" href="https://maps.app.goo.gl/MvGm9qSDgX8bKZk99?g_st=ipc" target="_blank" rel="noopener">Open in Google Maps →</a></div>
+        </div>
+        <div class="card">
+          <h4>Navy Pier</h4>
+          <p>The source of the show itself, and one of the most reliable, best-known viewing spots on the lakefront. The South Dock gets you closest to the launch.</p>
+          <div class="card__meta">600 E Grand Ave</div>
+        </div>
+        <div class="card">
+          <h4>Shedd Aquarium</h4>
+          <p>Right along Museum Campus with an open view over the water — a strong option if your day was already based around the lake.</p>
+        </div>
+        <div class="card">
+          <h4>Fireworks Boat Cruise</h4>
+          <p>A lake or river cruise for a front-row view with the skyline reflected on the water — the splurge option.</p>
+          <div class="card__meta"><a class="linkline" href="https://www.getyourguide.com/chicago-l225/chicago-fireworks-cruise-with-lake-or-river-viewing-options-t359020/?partner_id=RRQK84Q&amp;utm_medium=local_partners&amp;cmp=Chicago" target="_blank" rel="noopener">Book via GetYourGuide →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <!-- ============ INFO ============ -->
+  <section id="info">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow"><svg class="star-icon"><use href="#icon-star"/></svg> LOGISTICS</div>
+        <h2>Getting Around &amp; Practical Info</h2>
+        <p>The details that make the rest of the trip run smoothly.</p>
+      </div>
+
+      <div class="subhead">O'Hare to Wicker Park</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <div class="card__top"><h4>Take the Blue Line</h4><span class="tag tag--iconic">One Seat, No Transfers</span></div>
+          <p>O'Hare's CTA station sits beneath Terminal 2 — from Terminals 1 and 3, follow the underground pedestrian tunnel; from Terminal 5, take the free ATS train to the main terminals first, then walk over. Look for the "Trains to City" signs as you clear baggage claim. Board any <b>Blue Line</b> train (it only goes one way from the airport) and get off at the <b>Damen</b> stop — that's the heart of Wicker Park, and the Robey is a short walk from the platform. The Blue Line runs 24/7, so it works for a late arrival too.</p>
+          <div class="card__meta">Ticket vending machines are right next to the platform at O'Hare</div>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Fares &amp; Passes</h4><span class="tag tag--brass">Updated Feb 2026</span></div>
+          <p>Boarding at O'Hare specifically costs a flat <b>$5.00</b> one-way. Everywhere else, standard fares are <b>$2.75</b> for the train and <b>$2.50</b> for the bus, with free transfers between them on the same Ventra card. You'll need a Ventra card or the Ventra app — no cash is accepted on buses or at turnstiles.</p>
+          <p>If you're planning to ride CTA a lot over the five days, the <b>7-Day Pass ($25)</b> is the better value for unlimited rides (the old 3-Day Pass was discontinued this year); otherwise a <b>1-Day Pass ($6)</b> covers a single busy day.</p>
+        </div>
+      </div>
+
+      <div class="subhead">Elsewhere</div>
+      <div class="grid grid--2">
+        <div class="card">
+          <h4>Wicker Park ↔ Downtown</h4>
+          <p>Once you're settled, the Blue Line's Damen stop is a direct, ~15–20 minute ride into the Loop. Rideshare runs about 10–15 minutes depending on traffic — cheap enough to take late at night instead of waiting on a train.</p>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Cubs at Wrigley Field</h4><span class="tag tag--iconic">On the Road</span></div>
+          <p>Heads up: the Cubs are away for the back half of your stay — at Pittsburgh Friday through Sunday (Jul 24–26), then at St. Louis starting Monday (Jul 27, your travel day home). No home games at Wrigley during your dates this trip, so a stadium visit would be a walk-by rather than a game day.</p>
+          <div class="card__meta"><a class="linkline" href="https://www.mlb.com/cubs/schedule" target="_blank" rel="noopener">Official schedule →</a></div>
+        </div>
+        <div class="card">
+          <h4>CityPASS / C3</h4>
+          <p>Bundles several of the major museums and attractions together — worth it if the group is hitting more than two of them.</p>
+        </div>
+        <div class="card">
+          <div class="card__top"><h4>Bonus: Fulton Market District</h4><span class="tag tag--new">Reserve Ahead</span></div>
+          <p>Chicago's former meatpacking district, now boutiques, bars, restaurants, and galleries — easy to reach via the Green or Pink Line if there's an extra afternoon to fill. While you're there, put your name in at <b>Au Cheval</b> (800 W Randolph St): routinely called one of the best burgers in America. It's mostly walk-in (waits can run an hour or two at peak times, shorter later in the evening), but it now takes a limited number of reservations for parties up to 4 via Resy, released 14 days out at 9am. In a pinch, <b>Small Cheval</b> a few blocks away serves the same burger counter-service, with no wait.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><svg class="star-icon" style="display:inline;vertical-align:-2px;margin-right:6px;"><use href="#icon-star"/></svg>Built for a Chicago trip, July 23–27, 2026 (Days 1 and 5 traveling). Details change — double-check hours, reservations, and event schedules close to your dates.</p>
+  </div>
+</footer>
+
+<button class="to-top" aria-label="Back to top">↑</button>
+
+<script>
+  // Day tabs
+  var tabs = document.querySelectorAll('.daytab');
+  var panels = document.querySelectorAll('.daypanel');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var day = tab.getAttribute('data-day');
+      tabs.forEach(function(t){
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected','false');
+      });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected','true');
+      panels.forEach(function(p){
+        p.classList.toggle('is-active', p.getAttribute('data-day') === day);
+      });
+    });
+  });
+
+  // Back to top
+  var toTop = document.querySelector('.to-top');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('is-visible', window.scrollY > 700);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // Hero skyline build (simple varied silhouette, generated so it isn't a fixed image)
+  (function(){
+    var container = document.querySelector('.hero__skyline');
+    var widths = [40,26,54,32,20,46,60,28,38,50,24,44,34,58,30];
+    var heights = [55,80,40,95,60,35,70,110,50,65,90,42,75,55,100];
+    widths.forEach(function(w, i){
+      var b = document.createElement('b');
+      b.style.width = w + 'px';
+      b.style.height = heights[i] + 'px';
+      container.appendChild(b);
+    });
+    // fill remaining width
+    var totalW = widths.reduce(function(a,b){return a+b;},0);
+    var target = window.innerWidth + 100;
+    var idx = 0;
+    while(totalW < target){
+      var w = widths[idx % widths.length];
+      var h = heights[idx % heights.length];
+      var b = document.createElement('b');
+      b.style.width = w + 'px';
+      b.style.height = h + 'px';
+      container.appendChild(b);
+      totalW += w;
+      idx++;
+    }
+  })();
+</script>
+
+</body>
+</html>
